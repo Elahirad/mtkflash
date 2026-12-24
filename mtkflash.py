@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 mtkflash contributors.
+# This program is free software under the GNU GPL v3 or later; see the LICENSE file.
 """
 mtkflash - dump and flash the SPI-NOR of a locked MediaTek MT6261 phone from the PC.
 

@@ -93,3 +93,7 @@ while the firmware preserves the IMEI and calibration.
 Tested on the Nokia 105 (2017) TA-1034 (MT6261, Macronix MX25L3206 4 MB). The flash-
 controller register sequence targets MT6261; other SoCs or flash parts may differ. Use at
 your own risk.
+
+## License
+
+GNU General Public License v3.0 or later. See [LICENSE](LICENSE).
