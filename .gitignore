@@ -1,0 +1,10 @@
+# Flash images contain the phone's IMEI and calibration — never commit them.
+*.bin
+backup/
+farsi_decoded/
+
+# Proprietary firmware packages
+*.vpl
+
+__pycache__/
+*.pyc
