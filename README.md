@@ -81,6 +81,31 @@ override), `--allow-full` (permit writing outside the firmware window — danger
 If a flash is interrupted, just run it again — it only rewrites sectors that differ, so
 it resumes where it left off.
 
+## Preparing a firmware image (Infinity-Box packages)
+
+`mtkflash.py flash` wants a full 4 MiB image. Two helpers build one from an
+Infinity-Box package plus a dump of your own phone:
+
+```
+python decode_infinity.py <package_dir> backup.bin decoded/   # unscramble the images
+python merge_image.py     backup.bin decoded/ image.bin       # assemble the 4 MB image
+python mtkflash.py flash  image.bin                           # write it
+```
+
+- **`decode_infinity.py`** unscrambles the package's images. The XOR keystream
+  isn't in the package; it's recovered from your `dump` of a phone running the
+  same base firmware (the decoded ROM is nearly identical to the phone's, so the
+  keystream is recovered by majority vote and any language differences are
+  out-voted). It reports a *vote margin* — higher is a cleaner recovery.
+- **`merge_image.py`** starts from your dump (keeping the bootloader and the
+  IMEI/calibration area intact), clears the old firmware, and places each
+  decoded image at its flash offset. Every write is bounds-checked to the
+  firmware window, so it can't touch the bootloader or IMEI area.
+
+Both are pure Python 3 (no extra packages). The flash offsets in `merge_image.py`
+are the TA-1034 Farsi layout, taken from the package's `.vpl`; edit `LAYOUT` for
+a different package. The resulting image contains your IMEI — keep it private.
+
 ## A clean factory reset
 
 Don't wipe the user area from the boot ROM — user data and the IMEI/calibration NVRAM are
